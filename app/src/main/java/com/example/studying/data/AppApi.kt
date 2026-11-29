@@ -8,19 +8,41 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Path
 
-interface ApiAppDetailsService {
+interface AppApiService {
+    @GET("catalog")
+    suspend fun getAppList(): Response<List<AppDto>>
+
     @GET("catalog/{id}")
     suspend fun getAppDetails(@Path("id") id: String): Response<AppDetailsDto>
 }
 
-class AppDetailsApi {
+class AppApi {
     private val retrofit = Retrofit.Builder()
         .baseUrl("http://185.103.109.134/")
         .addConverterFactory(GsonConverterFactory.create())
         .build()
-    val apiAppDetailsService = retrofit.create(ApiAppDetailsService::class.java)
+    val appApi = retrofit.create(AppApiService::class.java)
 
-    suspend fun get(id: String): AppDetailsDto {
+    suspend fun getAppList(): List<AppDto> {
+        var apps = listOf(
+            AppDto(
+                "fa2e31b8-1234-4cf7-9914-108a170a1b01",
+                "QuickNote",
+                "QuickNote — практичное приложение для хранения, организации и быстрой фиксации идей.",
+                "Производительность",
+                "https://fastly.picsum.photos/id/237/200/200.jpg?hmac=zHUGikXUDyLCCmvyww1izLK3R3k8oRYBRiTizZEdyfI",
+                ),
+        )
+        val response = appApi.getAppList()
+        if (response.isSuccessful && response.body() != null) {
+            apps = response.body()!!
+        } else {
+            Log.e(TAG,  "Ошибка: ${response.code()} - ${response.message()}")
+        }
+        return apps
+    }
+
+    suspend fun getAppDetails(id: String): AppDetailsDto {
         var app = AppDetailsDto(
             "fa2e31b8-1234-4cf7-9914-108a170a1b01",
             "QuickNote",
@@ -38,7 +60,7 @@ class AppDetailsApi {
             ),
             "QuickNote — практичное приложение для хранения, организации и быстрой фиксации идей."
         )
-        val response = apiAppDetailsService.getAppDetails(id)
+        val response = appApi.getAppDetails(id)
         if (response.isSuccessful && response.body() != null) {
             app = response.body()!!
         } else {

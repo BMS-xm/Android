@@ -2,7 +2,7 @@ package com.example.studying.presentation.applist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.studying.data.AppListApi
+import com.example.studying.data.AppApi
 import com.example.studying.data.AppListRepositoryImpl
 import com.example.studying.data.AppMapper
 import com.example.studying.domain.GetAppListUseCase
@@ -15,18 +15,14 @@ import kotlin.time.Duration.Companion.seconds
 class AppListViewModel: ViewModel(){
     private val getAppListUseCase = GetAppListUseCase(
         repository = AppListRepositoryImpl(
-            api = AppListApi(),
+            api = AppApi(),
             mapper = AppMapper()
         )
     )
     private val _state = MutableStateFlow(AppListState())
     val state = _state.asStateFlow()
 
-    init {
-        getContent()
-    }
-
-    fun getContent(){
+    fun getAppList(){
         viewModelScope.launch {
             _state.value = _state.value.copy(loading = true)
             val appList = getAppListUseCase()

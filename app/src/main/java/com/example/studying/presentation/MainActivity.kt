@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
                 //val detailsViewModel = viewModel<AppDetailsViewModel>()
                 //AppDetails(detailsViewModel)
                 val listViewModel = viewModel<AppListViewModel>()
+                listViewModel.getAppList()
                 RootNavHost(listViewModel)
             }
         }
