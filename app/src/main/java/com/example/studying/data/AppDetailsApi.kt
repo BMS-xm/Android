@@ -1,9 +1,27 @@
 package com.example.studying.data
 
-// Backend emulation
+import android.content.ContentValues.TAG
+import android.util.Log
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.GET
+import retrofit2.http.Path
+
+interface ApiAppDetailsService {
+    @GET("catalog/{id}")
+    suspend fun getAppDetails(@Path("id") id: String): Response<AppDetailsDto>
+}
+
 class AppDetailsApi {
-    fun get(): AppDetailsDto {
-        return AppDetailsDto(
+    private val retrofit = Retrofit.Builder()
+        .baseUrl("http://185.103.109.134/")
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+    val apiAppDetailsService = retrofit.create(ApiAppDetailsService::class.java)
+
+    suspend fun get(id: String): AppDetailsDto {
+        var app = AppDetailsDto(
             "fa2e31b8-1234-4cf7-9914-108a170a1b01",
             "QuickNote",
             "QuickSoft Inc.",
@@ -20,5 +38,12 @@ class AppDetailsApi {
             ),
             "QuickNote — практичное приложение для хранения, организации и быстрой фиксации идей."
         )
+        val response = apiAppDetailsService.getAppDetails(id)
+        if (response.isSuccessful && response.body() != null) {
+            app = response.body()!!
+        } else {
+            Log.e(TAG,  "Ошибка: ${response.code()} - ${response.message()}")
+        }
+        return app
     }
 }

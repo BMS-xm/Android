@@ -13,19 +13,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil3.compose.AsyncImage
 import com.example.studying.domain.App
 
 @Composable
 fun AppList(apps: List<App>, navController: NavController) {
     LazyColumn {
-        for (n in 0..apps.size - 1) {
+        for (app in apps) {
             item {
-                val app = apps[n]
+                //val app = apps[n]
                 Row(verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable(onClick = {
-                        navController.navigate("$APP_DEST/$n")
+                        //navController.navigate("$APP_DEST/$n")
+                        navController.navigate("$APP_DEST/${app.id}")
                     })) {
-                    Image(painter = painterResource(app.icon), "")
+                    AsyncImage(model = app.iconUrl, contentDescription = "")
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(text = app.title)
                         Text(text = app.description)

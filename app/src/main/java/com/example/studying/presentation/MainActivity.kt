@@ -50,9 +50,10 @@ fun RootNavHost(viewModel: AppListViewModel) {
         //composable( route = APP_DEST) {AppDetail(Apps[0])}
         composable(
             route = "${APP_DEST}/{id}",
-            arguments = listOf(navArgument("id") { type = NavType.IntType })
+            //arguments = listOf(navArgument("id") { type = NavType.IntType }
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
         ) { backStackEntry ->
-            val id = backStackEntry.arguments?.getInt("id")
+            val id = backStackEntry.arguments?.getString("id")
             AppDetail(viewModel, id = requireNotNull(id))
         }
     }

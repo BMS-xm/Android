@@ -5,8 +5,9 @@ import com.example.studying.domain.AppDetails
 
 data class AppDetailsState(
     val details: AppDetails = AppDetails(
-        R.drawable.ic_launcher_foreground,
+        "https://fastly.picsum.photos/id/237/200/200.jpg?hmac=zHUGikXUDyLCCmvyww1izLK3R3k8oRYBRiTizZEdyfI",
         "Calc",
+        "QuickSoft Inc.",
         "Smart calculator",
         "Tools"
     ),

@@ -23,14 +23,14 @@ class AppDetailsViewModel: ViewModel(){
     val state = _state.asStateFlow()
 
     init {
-        getAppDetails()
+        //getAppDetails("fa2e31b8-1234-4cf7-9914-108a170a1b01")
     }
 
-    fun getAppDetails(){
+    fun getAppDetails(id: String){
         viewModelScope.launch {
             _state.value = _state.value.copy(loading = true)
-            val appDetails = getAppDetailsUseCase()
-            delay(2.seconds)
+            val appDetails = getAppDetailsUseCase(id)
+            //delay(2.seconds)
             _state.value = _state.value.copy(
                 loading = false,
                 details = appDetails
