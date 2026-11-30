@@ -1,5 +1,5 @@
 package com.example.studying.domain
 
 interface AppDetailsRepository {
-    fun get(): AppDetails
+    suspend fun get(id: String): AppDetails
 }

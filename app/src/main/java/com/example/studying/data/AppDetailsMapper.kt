@@ -6,8 +6,9 @@ import com.example.studying.domain.AppDetails
 class AppDetailsMapper {
     fun map(dto: AppDetailsDto): AppDetails {
         return AppDetails(
-            icon = R.drawable.ic_launcher_foreground,
+            iconUrl = dto.iconUrl.replaceFirst("https", "http"),
             title = dto.name,
+            developer = dto.developer,
             description = dto.description,
             category = dto.category
         )

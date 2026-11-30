@@ -4,11 +4,11 @@ import com.example.studying.domain.AppDetails
 import com.example.studying.domain.AppDetailsRepository
 
 class AppDetailsRepositoryImpl(
-    private val api: AppDetailsApi,
+    private val api: AppApi,
     private val mapper: AppDetailsMapper
 ) : AppDetailsRepository{
-    override fun get(): AppDetails{
-        val dto = api.get()
+    override suspend fun get(id: String): AppDetails{
+        val dto = api.getAppDetails(id)
         val domain = mapper.map(dto)
         return domain
     }

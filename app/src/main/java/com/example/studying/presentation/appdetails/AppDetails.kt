@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 
 @Composable
 fun AppDetails(viewModel: AppDetailsViewModel) {
@@ -17,7 +18,7 @@ fun AppDetails(viewModel: AppDetailsViewModel) {
         if (state.loading) {
             CircularProgressIndicator()
         } else {
-            Image(painter = painterResource(state.details.icon), "")
+            AsyncImage(state.details.iconUrl, "")
             Text(text = state.details.title)
             Text(text = state.details.description)
             Text(text = state.details.category)
